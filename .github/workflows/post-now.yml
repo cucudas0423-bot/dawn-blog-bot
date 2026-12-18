@@ -139,7 +139,12 @@ jobs:
         if: success()
         env:
           SELF_RUN_ID: ${{ github.run_id }}
+          LANES: "1"
         run: python scripts/queue_next.py
+
+      - name: Requeue if usage limit
+        if: failure()
+        run: python scripts/requeue_if_limit.py || true
 
       - name: Notify failure
         if: failure()
